@@ -354,6 +354,18 @@
      "pages": 15
     }
    ]
+  },
+  {
+   "key": "taller",
+   "label": "Taller de Rexi",
+   "items": [
+    {
+     "title": "Taller de Rexi - Los 20 inventos",
+     "pdf": "taller-taller-de-rexi-los-20-inventos.pdf",
+     "thumb": "taller-taller-de-rexi-los-20-inventos.jpg",
+     "pages": 21
+    }
+   ]
   }
  ]
 }
