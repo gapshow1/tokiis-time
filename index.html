@@ -93,6 +93,12 @@
   /* ---------- video ---------- */
   .video-box{max-width:960px;margin:40px auto 0;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(35,57,91,.18);background:#000}
   .video-box video{width:100%;display:block}
+  .vtabs{display:inline-flex;gap:6px;margin-top:28px;padding:6px;background:#fff;border-radius:999px;box-shadow:0 0 0 2px var(--ln) inset;flex-wrap:wrap;justify-content:center}
+  .vtab{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;border:0;background:none;color:var(--no);border-radius:999px;padding:11px 22px;cursor:pointer}
+  .vtab[aria-selected="true"]{background:var(--tq);color:#fff}
+  .vtab:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+  .vnote{margin-top:14px;color:#5B6B82;font-size:16px}
+  .vpanel[hidden]{display:none}
 
   /* ---------- problema ---------- */
   .duo{grid-template-columns:1fr 1fr;margin-top:40px}
@@ -286,13 +292,47 @@
 <section id="video">
   <div class="wrap center reveal">
     <span class="kicker">Mira cómo funciona</span>
-    <h2>Tokiis Time en 3 minutos</h2>
-    <div class="video-box">
-      <video controls preload="metadata" poster="assets/img/video-portada.jpg">
-        <source src="assets/media/tokiis-time-video.mp4" type="video/mp4">
-      </video>
+    <h2>Dos videos: uno para vos y otro para tus hijos</h2>
+    <div class="vtabs" role="tablist" aria-label="Elegí el video">
+      <button class="vtab" role="tab" id="tab-padres" aria-controls="v-padres" aria-selected="true">👨‍👩‍👧 Para mamá y papá</button>
+      <button class="vtab" role="tab" id="tab-chicos" aria-controls="v-chicos" aria-selected="false" tabindex="-1">🧒 Para los chicos</button>
+    </div>
+    <div class="vpanel" id="v-padres" role="tabpanel" aria-labelledby="tab-padres">
+      <p class="vnote">Tokiis Time en 3 minutos: cómo funciona y por qué.</p>
+      <div class="video-box">
+        <video controls preload="metadata" poster="assets/img/video-portada.jpg">
+          <source src="assets/media/tokiis-time-video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <div class="vpanel" id="v-chicos" role="tabpanel" aria-labelledby="tab-chicos" hidden>
+      <p class="vnote">¡Conocé a los Tokiis! Miralo con tus hijos (2 minutos).</p>
+      <div class="video-box">
+        <video controls preload="none" poster="assets/img/video-chicos-portada.jpg">
+          <source src="assets/media/tokiis-time-video-chicos.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
   </div>
+  <script>
+  (function(){
+    var tabs=document.querySelectorAll('#video .vtab');
+    function pick(t){
+      tabs.forEach(function(o){
+        var on=o===t, panel=document.getElementById(o.getAttribute('aria-controls'));
+        o.setAttribute('aria-selected',on); o.tabIndex=on?0:-1; panel.hidden=!on;
+        if(!on){var v=panel.querySelector('video'); if(v) v.pause();}
+      });
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){pick(t)});
+      t.addEventListener('keydown',function(e){
+        if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; pick(n); n.focus();}
+      });
+    });
+    if(location.hash==='#video-chicos') pick(tabs[1]);
+  })();
+  </script>
 </section>
 
 <!-- ============ PROBLEMA ============ -->
