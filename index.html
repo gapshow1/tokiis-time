@@ -216,6 +216,9 @@
   .wait form{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
   .wait input,.wait select{font:inherit;font-size:17px;border:0;border-radius:999px;padding:15px 22px;min-width:240px;color:var(--no)}
   .wait .ok{display:none;margin-top:24px;font-family:Fredoka;font-size:22px;color:var(--am)}
+  .wait .err{display:none;margin-top:18px;color:#FFB4A8;font-weight:700}
+  .wait .trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .soon{display:block;width:max-content;font-family:Fredoka,sans-serif;font-weight:700;font-size:17px;letter-spacing:.05em;text-transform:uppercase;color:#23395B;background:var(--am);border-radius:999px;padding:7px 18px;margin-bottom:14px;box-shadow:0 4px 0 #D9A21F}
   .wait small{display:block;margin-top:14px;color:#8FA3C4;font-size:14px}
 
   /* ---------- sonido ---------- */
@@ -247,7 +250,7 @@
       <li><a href="#precio">Precio</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
     </ul>
-    <a class="btn btn-main" href="#lista">Quiero probarla</a>
+    <a class="btn btn-main" href="#lista">🔔 Anotarme</a>
   </div>
 </header>
 
@@ -259,10 +262,11 @@
         <span class="alogo"><span class="a-tok">tok</span><svg class="a-ii" viewBox="0 0 60 100" aria-hidden="true"><rect class="a-b1" x="5" y="40" width="20" height="58" rx="10" fill="#FF6B5B"/><rect class="a-b2" x="35" y="40" width="20" height="58" rx="10" fill="#FF6B5B"/><circle class="a-d1" cx="15" cy="20" r="11" fill="#FFC93C"/><circle class="a-d2" cx="45" cy="20" r="11" fill="#FFC93C"/></svg><span class="a-s">s</span></span>
         <span class="a-time">time</span>
       </div>
+      <span class="soon" aria-label="Próximamente">🚀 Próximamente</span>
       <h1>Menos pantalla, más infancia. <em>Y mucho inglés.</em></h1>
       <p class="lead">Tokiis Time equilibra el tiempo de pantalla de tus hijos con misiones en el mundo real, los ayuda a desarrollarse según su edad y les enseña inglés 15 minutos por día.</p>
       <div class="ctas">
-        <a class="btn btn-main" href="#lista">Probar 7 días gratis</a>
+        <a class="btn btn-main" href="#lista">🔔 Avísame cuando salga</a>
         <a class="btn btn-sec" href="#video">▶ Ver el video</a>
       </div>
       <div class="meta">
@@ -557,7 +561,7 @@
         <li>Te avisamos 2 días antes de que termine la prueba</li>
         <li>Cancelas cuando quieras</li>
       </ul>
-      <br><a class="btn btn-main" href="#lista">Quiero probarla</a>
+      <br><a class="btn btn-main" href="#lista">🔔 Avísame cuando salga</a>
     </div>
   </div>
 </section>
@@ -582,15 +586,18 @@
 <section id="lista" class="wait">
   <div class="wrap center">
     <div class="alogo-wrap" style="--s:72px;--c:#FFF8EC;--t:#FFC93C"><span class="alogo"><span>tok</span><svg class="a-ii" viewBox="0 0 60 100" aria-hidden="true"><rect x="5" y="40" width="20" height="58" rx="10" fill="#FF6B5B"/><rect x="35" y="40" width="20" height="58" rx="10" fill="#FF6B5B"/><circle cx="15" cy="20" r="11" fill="#FFC93C"/><circle cx="45" cy="20" r="11" fill="#FFC93C"/></svg><span>s</span></span><span class="a-time">time</span></div>
-    <h2 style="margin-top:22px">Muy pronto en tu casa</h2>
-    <p class="lead">Déjanos tu correo y te avisamos apenas Tokiis Time esté disponible, con tu prueba gratis de 7 días.</p>
+    <span class="soon" style="margin:22px auto 0">🚀 Próximamente</span>
+    <h2 style="margin-top:14px">Anótate y te avisamos</h2>
+    <p class="lead">Tokiis Time está casi lista. Déjanos tu correo y te avisamos apenas salga, con tu prueba gratis de 7 días.</p>
     <form id="waitForm" autocomplete="on">
       <input type="email" name="email" placeholder="Tu correo electrónico" required aria-label="Tu correo electrónico">
       <select name="edades" aria-label="Edad de tus hijos"><option value="">Edad de tus hijos</option><option>2 a 4 años</option><option>5 a 7 años</option><option>8 a 10 años</option><option>11 a 14 años</option><option>Varias edades</option></select>
-      <button class="btn btn-main" type="submit">Avísenme</button>
+      <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="trampa">
+      <button class="btn btn-main" type="submit">🔔 Avísenme</button>
     </form>
     <div class="ok" id="waitOk">¡Listo! Te avisaremos apenas esté disponible. 🎉</div>
-    <small>Solo usaremos tu correo para avisarte del lanzamiento.</small>
+    <div class="err" id="waitErr" role="alert"></div>
+    <small>Solo usaremos tu correo para avisarte del lanzamiento. <a href="/privacidad/" style="color:#C9D3E6">Privacidad</a></small>
     <div class="sound">
       <button class="btn btn-sec" id="playLogo" type="button">🔊 Escucha el sonido de Tokiis Time</button>
       <audio controls preload="none" src="assets/media/cancion-tokiis-time.mp3" aria-label="Canción Tokiis Time"></audio>
@@ -638,11 +645,23 @@
   // Aparición suave al hacer scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  // Lista de espera (todavía sin servidor: solo muestra el mensaje de confirmación)
-  document.getElementById('waitForm').addEventListener('submit', ev => {
+  // Lista de espera: se guarda en el servidor de Tokiis Time (Firebase)
+  document.getElementById('waitForm').addEventListener('submit', async ev => {
     ev.preventDefault();
-    ev.target.style.display = 'none';
-    document.getElementById('waitOk').style.display = 'block';
+    const f = ev.target, btn = f.querySelector('button'), err = document.getElementById('waitErr');
+    err.style.display = 'none'; btn.disabled = true; btn.textContent = 'Enviando…';
+    try {
+      const r = await fetch('https://tokiis-avisos.tokiistime.workers.dev/anotarse', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: f.email.value, edades: f.edades.value, web: f.web.value }),
+      });
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).msg || 'error');
+      f.style.display = 'none';
+      document.getElementById('waitOk').style.display = 'block';
+    } catch (e) {
+      err.textContent = /correo/.test(e.message) ? 'Revisa tu correo, parece que tiene un error.' : 'No pudimos anotarte. Prueba de nuevo en un ratito.';
+      err.style.display = 'block'; btn.disabled = false; btn.textContent = '🔔 Avísenme';
+    }
   });
 </script>
 </body>
