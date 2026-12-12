@@ -233,6 +233,18 @@
   .reveal{opacity:0;translate:0 30px;transition:opacity .7s ease,translate .7s ease}
   .reveal.on{opacity:1;translate:0 0}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:none}}
+  .yt-top{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;color:var(--no);font-size:15px;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 2px #FFD0D0 inset}
+  .yt-top svg{width:28px;height:20px}
+  .yt-top:hover{box-shadow:0 0 0 2px #FF0000 inset}
+  .nav-r{display:flex;align-items:center;gap:10px}
+  @media (max-width:520px){.yt-top span{display:none}.nav .btn{padding:9px 14px;font-size:15px}}
+  .yt-band{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 18px;border-radius:20px;background:#fff;text-decoration:none;color:var(--no);box-shadow:0 0 0 2px #FFD0D0 inset,0 6px 18px rgba(255,0,0,.08);max-width:520px;transition:transform .15s,box-shadow .15s}
+  .yt-band:hover{transform:translateY(-2px);box-shadow:0 0 0 2px #FF0000 inset,0 10px 22px rgba(255,0,0,.14)}
+  .yt-band svg{width:56px;height:40px;flex:none}
+  .yt-band b{display:block;font-family:Fredoka,sans-serif;font-size:19px;font-weight:600}
+  .yt-band small{display:block;color:var(--mu);font-size:15px;line-height:1.35}
+  .yt-band .go{margin-left:auto;flex:none;background:#FF0000;color:#fff;font-weight:800;font-size:15px;padding:9px 16px;border-radius:999px}
+  @media (max-width:520px){.yt-band .go{display:none}}
 </style>
 </head>
 <body>
@@ -250,7 +262,10 @@
       <li><a href="#precio">Precio</a></li>
       <li><a href="#preguntas">Preguntas</a></li>
     </ul>
-    <a class="btn btn-main" href="#lista">🔔 Anotarme</a>
+    <div class="nav-r">
+      <a class="yt-top" href="https://www.youtube.com/@tokiis_time" target="_blank" rel="noopener" aria-label="Canal de YouTube de los Tokiis"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span>YouTube</span></a>
+      <a class="btn btn-main" href="#lista">🔔 Anotarme</a>
+    </div>
   </div>
 </header>
 
@@ -274,6 +289,11 @@
         <span class="pill">🚫 Sin publicidad</span>
         <span class="pill">📱 Android · padres también en iPhone</span>
       </div>
+      <a class="yt-band" href="https://www.youtube.com/@tokiis_time" target="_blank" rel="noopener">
+        <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>
+        <span><b>Los Tokiis ya están en YouTube</b><small>Cuentos y canciones en inglés para ver con tus hijos</small></span>
+        <span class="go">Ver el canal</span>
+      </a>
     </div>
     <div class="hero-pet">
       <div class="bubble">¡Hola! Soy Kit. <br>Hello! 👋</div>
@@ -610,7 +630,7 @@
 <footer>
   <div class="wrap row">
     <span>© 2026 Tokiis Time · Menos pantalla, más infancia. Y mucho inglés.</span>
-    <span><a href="#como-funciona">Cómo funciona</a><a href="#ingles">Inglés</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a><a href="/privacidad/">Privacidad</a></span>
+    <span><a href="#como-funciona">Cómo funciona</a><a href="#ingles">Inglés</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a><a href="https://www.youtube.com/@tokiis_time" target="_blank" rel="noopener">YouTube</a><a href="/privacidad/">Privacidad</a></span>
   </div>
 </footer>
 
