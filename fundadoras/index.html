@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cómo instalar Tokiis Time · Familias fundadoras</title>
+<link rel="icon" href="/assets/img/tokiis-icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#23395B;--muted:#5B6B82;--bg:#FFF8EC;--tq:#12A394;--tq2:#19C2B0;--yl:#FFC93C;--line:#EADFCB;--kid:#E8F7F5;--par:#FFF1CC}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+  h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.15;margin:0}
+  a{color:#1C5DB0}
+  :focus-visible{outline:3px solid #1C5DB0;outline-offset:3px;border-radius:12px}
+
+  .top{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--tq)}
+  .top img{width:40px;height:40px;border-radius:10px}
+  .hero{display:flex;align-items:flex-end;gap:12px;margin:18px 0 8px}
+  .hero h1{font-size:34px}
+  .hero p{margin:8px 0 0;color:var(--muted)}
+  .hero img{width:110px;flex:none;margin-bottom:-6px}
+
+  .ask{font-size:22px;margin:22px 0 12px}
+  .cases{display:grid;gap:10px}
+  .case{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:inherit;
+        background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer}
+  .case:hover{border-color:var(--tq2)}
+  .case[aria-pressed=true]{border-color:var(--tq);background:var(--kid);box-shadow:0 0 0 2px var(--tq) inset}
+  .case .e{font-size:30px;flex:none;width:40px;text-align:center}
+  .case b{display:block;font-size:18px}
+  .case span{color:var(--muted);font-size:15px}
+
+  .route{display:none;margin-top:26px}
+  .route.on{display:block}
+  .route>h2{font-size:26px;margin-bottom:4px}
+  .route>.lead{color:var(--muted);margin:0 0 14px}
+  .bar{height:10px;background:#fff;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:0 0 16px}
+  .bar i{display:block;height:100%;width:0;background:var(--tq2);transition:width .3s}
+
+  .step{background:#fff;border-radius:20px;padding:16px 16px 14px;margin:0 0 14px;border:2px solid var(--line);position:relative}
+  .step.done{border-color:var(--tq2);opacity:.75}
+  .step h3{font-size:21px;display:flex;align-items:center;gap:10px}
+  .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--yl);display:grid;place-items:center;font-size:18px}
+  .step.done .n{background:var(--tq2);color:#fff}
+  .where{display:inline-block;font-size:14px;font-weight:800;border-radius:99px;padding:2px 10px;margin:8px 0 2px}
+  .where.k{background:var(--kid);color:var(--tq)}
+  .where.p{background:var(--par);color:#8A5A00}
+  .step ol{margin:8px 0 0;padding-left:22px}
+  .step li{margin:5px 0}
+  .btnt{display:inline-block;background:#EEF2F7;border-radius:8px;padding:0 6px;font-weight:800;white-space:nowrap}
+  .go{display:inline-block;margin:10px 0 2px;background:var(--tq);color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:11px 16px}
+  .tip{background:#FFF8E1;border-left:5px solid var(--yl);border-radius:10px;padding:9px 12px;margin:10px 0 0;font-size:15.5px}
+  .check{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:800;color:var(--tq);cursor:pointer;user-select:none}
+  .check input{width:22px;height:22px;accent-color:var(--tq)}
+
+  .end{background:var(--tq);color:#fff;border-radius:22px;padding:18px;margin-top:6px;display:flex;gap:12px;align-items:flex-end}
+  .end h3{font-size:24px}
+  .end ul{margin:8px 0 0;padding-left:20px}
+  .end img{width:96px;flex:none;margin-bottom:-6px}
+  .help{margin-top:16px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+  .wa{display:inline-block;background:#25D366;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:11px 16px;margin:8px 8px 0 0}
+  .change{background:none;border:0;font:inherit;color:#1C5DB0;text-decoration:underline;cursor:pointer;padding:0;margin-top:10px}
+  @media (max-width:420px){.hero h1{font-size:29px}.hero img{width:86px}.end img{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="/assets/img/tokiis-icono-512.png" alt="">Tokiis Time · Familias fundadoras</div>
+
+  <div class="hero">
+    <div>
+      <h1>¡Instalemos Tokiis Time!</h1>
+      <p>Elige tu caso y te mostramos solo tus pasos. Son unos 10 minutos y se hace una sola vez.</p>
+    </div>
+    <img src="kit_saluda.webp" alt="Kit saludando">
+  </div>
+
+  <h2 class="ask" id="pregunta">¿Qué celulares tienen en casa?</h2>
+  <div class="cases" role="group" aria-label="Elige tu caso">
+    <button class="case" data-go="iphone" aria-pressed="false"><span class="e">📱</span><div><b>Tengo iPhone</b><span>y mi hijo o hija usa un Android (celular o tablet)</span></div></button>
+    <button class="case" data-go="android" aria-pressed="false"><span class="e">🤖</span><div><b>Tengo Android</b><span>y mi hijo o hija usa otro Android</span></div></button>
+    <button class="case" data-go="uno" aria-pressed="false"><span class="e">🏠</span><div><b>Hay un solo Android</b><span>y lo usamos entre todos</span></div></button>
+    <button class="case" data-go="ipad" aria-pressed="false"><span class="e">🍎</span><div><b>Mi hijo o hija usa iPhone o iPad</b><span>y no hay ningún Android en casa</span></div></button>
+  </div>
+
+  <!-- Pasos que se repiten (se copian dentro de cada caso) -->
+  <template id="t-gmail">
+    <div class="step"><h3><span class="n"></span>Pon tu Gmail en el Play Store</h3>
+      <span class="where k">En el Android de tu hijo o hija</span>
+      <p>La invitación funciona solo con el <b>Gmail que nos pasaste</b>, y tiene que estar elegido en el Play Store de ese Android.</p>
+      <ol>
+        <li>Abre <b>Play Store</b> y toca <b>tu foto</b>, arriba a la derecha.</li>
+        <li>Si aparece tu Gmail, tócalo para dejarlo elegido.</li>
+        <li>Si no aparece (el celular de tu hijo tiene otra cuenta), toca <span class="btnt">Agregar otra cuenta</span> y entra con tu Gmail.</li>
+      </ol>
+      <div class="tip"><b>¿Tu hijo tiene una cuenta de Google de menor?</b> Usa la tuya: es la que está invitada.</div>
+    </div>
+  </template>
+  <template id="t-link">
+    <div class="step"><h3><span class="n"></span>Instala la app</h3>
+      <span class="where k">En el Android de tu hijo o hija</span>
+      <ol>
+        <li>Abre esta página <b>en ese Android</b> y toca el botón verde de abajo (o el link que te mandamos por WhatsApp).</li>
+        <li>Toca <span class="btnt">Convertirme en verificador</span>.</li>
+        <li>Toca <span class="btnt">Descargar en Google Play</span> e instálala.</li>
+      </ol>
+      <a class="go" href="https://play.google.com/apps/testing/com.tokiistime.tokiis_time" target="_blank" rel="noopener">Abrir la invitación de Google Play</a>
+      <div class="tip"><b>¿Dice "no disponible" o no aparece el botón?</b> Casi siempre es porque hay otra cuenta de Google elegida. Vuelve al paso anterior, elige tu Gmail y abre la invitación otra vez.</div>
+    </div>
+  </template>
+  <template id="t-padres-iphone">
+    <div class="step"><h3><span class="n"></span>Crea tu cuenta de mamá o papá</h3>
+      <span class="where p">En tu iPhone</span>
+      <ol>
+        <li>Abre <b>Safari</b> y entra a <b>tokiistime.com/app</b>.</li>
+        <li>Toca <span class="btnt">Compartir</span> (el cuadrado con la flecha ⬆️), baja y toca <span class="btnt">Agregar a inicio</span>.</li>
+        <li>Abre Tokiis desde el <b>ícono nuevo</b> de tu pantalla. Así te llegan los avisos.</li>
+        <li>Elige <span class="btnt">Soy mamá o papá</span>, crea tu cuenta con tu email y una contraseña, y responde las preguntas: tus hijos, el tiempo de pantalla, los premios y un PIN. La app te guía.</li>
+      </ol>
+      <a class="go" href="https://tokiistime.com/app" target="_blank" rel="noopener">Abrir tokiistime.com/app</a>
+      <div class="tip">Tiene que ser en <b>Safari</b>: en Chrome del iPhone no aparece "Agregar a inicio".</div>
+    </div>
+  </template>
+  <template id="t-padres-android">
+    <div class="step"><h3><span class="n"></span>Crea tu cuenta de mamá o papá</h3>
+      <span class="where p">En tu celular</span>
+      <ol>
+        <li><b>Si tu Gmail está invitado:</b> haz los dos pasos anteriores también en tu celular (Gmail en el Play Store e instalar la app).</li>
+        <li><b>Si no:</b> abre <b>Chrome</b>, entra a <b>tokiistime.com/app</b>, toca el menú <span class="btnt">⋮</span> y <span class="btnt">Agregar a la pantalla principal</span>.</li>
+        <li>Abre Tokiis, elige <span class="btnt">Soy mamá o papá</span>, crea tu cuenta con tu email y una contraseña, y responde las preguntas: tus hijos, el tiempo de pantalla, los premios y un PIN. La app te guía.</li>
+      </ol>
+    </div>
+  </template>
+  <template id="t-vincular">
+    <div class="step"><h3><span class="n"></span>Une los dos celulares</h3>
+      <span class="where p">En tu celular</span>
+      <p>Toca <span class="btnt">Ajustes</span> → <b>Dispositivos y avisos</b> → <b>"📲 Vincular el dispositivo de tu hijo"</b> → <span class="btnt">Generar código</span>. Aparecen 6 números (valen 1 hora).</p>
+      <span class="where k">En el Android de tu hijo o hija</span>
+      <p>Abre Tokiis Time → <span class="btnt">Es de mi hijo o hija</span> → escribe los 6 números → <span class="btnt">Vincular</span>.</p>
+    </div>
+  </template>
+  <template id="t-bloqueo">
+    <div class="step"><h3><span class="n"></span>Activa el bloqueo</h3>
+      <span class="where k">En el Android de tu hijo o hija</span>
+      <ol>
+        <li>Entra al <b>Modo padres</b> con tu PIN (el candadito 🔒).</li>
+        <li>Toca <span class="btnt">Ajustes</span> → <b>"Bloqueo de este celular"</b>.</li>
+        <li>Toca <span class="btnt">Activar</span> en cada permiso: <b>acceso a datos de uso</b>, <b>mostrar sobre otras apps</b> y <b>notificaciones</b>.</li>
+        <li>Tiene que decir <b>"✅ El bloqueo está listo"</b>.</li>
+      </ol>
+      <div class="tip"><b>¿Un interruptor aparece gris?</b> Ve a Ajustes del celular → Apps → Tokiis Time → menú ⋮ → <span class="btnt">Permitir configuración restringida</span>, y vuelve a intentar.</div>
+    </div>
+  </template>
+  <template id="t-local">
+    <div class="step"><h3><span class="n"></span>Configúrala en ese Android</h3>
+      <span class="where k">En el Android de la casa</span>
+      <ol>
+        <li>Abre Tokiis Time y elige <span class="btnt">Probar sin cuenta</span>.</li>
+        <li>Responde las preguntas: tus hijos, el tiempo de pantalla, los premios y un <b>PIN</b>. Con ese PIN entras al Modo padres para aprobar misiones y cambiar todo.</li>
+      </ol>
+      <div class="tip">Si después quieres manejarla desde tu propio celular, escríbenos y te ayudamos a pasarla.</div>
+    </div>
+  </template>
+
+  <section class="route" id="iphone" aria-labelledby="h-iphone">
+    <h2 id="h-iphone">Tienes iPhone y tu hijo, Android</h2>
+    <p class="lead">La app del chico va en su Android; la tuya, en el iPhone desde la web.</p>
+    <div class="bar"><i></i></div>
+    <div class="steps" data-steps="t-gmail t-link t-padres-iphone t-vincular t-bloqueo"></div>
+  </section>
+
+  <section class="route" id="android" aria-labelledby="h-android">
+    <h2 id="h-android">Los dos tienen Android</h2>
+    <p class="lead">La app va en los dos celulares: el tuyo como mamá o papá y el de tu hijo.</p>
+    <div class="bar"><i></i></div>
+    <div class="steps" data-steps="t-gmail t-link t-padres-android t-vincular t-bloqueo"></div>
+  </section>
+
+  <section class="route" id="uno" aria-labelledby="h-uno">
+    <h2 id="h-uno">Un solo Android para todos</h2>
+    <p class="lead">Todo funciona en ese dispositivo y mamá o papá entran con un PIN. No hace falta crear cuenta.</p>
+    <div class="bar"><i></i></div>
+    <div class="steps" data-steps="t-gmail t-link t-local t-bloqueo"></div>
+  </section>
+
+  <section class="route" id="ipad" aria-labelledby="h-ipad">
+    <h2 id="h-ipad">Con iPhone o iPad, por ahora no se puede</h2>
+    <div class="step">
+      <p style="margin-top:0">Tokiis Time hace la pausa frenando las otras apps (YouTube, juegos). <b>Apple no deja que una app haga eso</b> en iPhone ni en iPad, por eso la app del chico es solo para Android.</p>
+      <p><b>¿Tienen algún Android guardado?</b> Una tablet o un celular viejo sirve perfecto: elige <button class="change" data-go="iphone">"Tengo iPhone"</button> y sigue esos pasos.</p>
+      <p>Si no, igual nos ayuda mucho saberlo: escríbenos y te contamos cuándo haya novedades.</p>
+    </div>
+  </section>
+
+  <div class="route" id="final">
+    <div class="end">
+      <div>
+        <h3>¡Listo! Y ahora…</h3>
+        <ul>
+          <li><b>Déjala instalada 14 días</b>, aunque no la usen todos los días. Si la borras, Google no la cuenta.</li>
+          <li>Deja que tu hijo haga alguna misión o una clase de inglés con Kit.</li>
+          <li><b>Cuéntanos todo:</b> lo que no anda, lo que no se entiende y lo que les gustó.</li>
+        </ul>
+      </div>
+      <img src="popi_festeja.webp" alt="Popi festejando">
+    </div>
+  </div>
+
+  <div class="help">
+    <b>¿Te trabaste en algún paso?</b> Escríbenos y te ayudamos.<br>
+    <a class="wa" href="https://wa.me/5492617538863?text=Hola%2C%20soy%20familia%20fundadora%20de%20Tokiis%20Time%20y%20tengo%20una%20duda%3A%20" target="_blank" rel="noopener">WhatsApp +54 9 261 753-8863</a>
+    <a href="mailto:tokiistime.app@gmail.com">tokiistime.app@gmail.com</a>
+  </div>
+</main>
+
+<script>
+(function(){
+  var KEY='tokiis-fundadoras-hecho';
+  var done={}; try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+
+  // Arma los pasos de cada caso a partir de las plantillas
+  document.querySelectorAll('.steps').forEach(function(box){
+    var route=box.closest('.route').id;
+    box.dataset.steps.split(' ').forEach(function(tid,i){
+      var node=document.getElementById(tid).content.firstElementChild.cloneNode(true);
+      node.querySelector('.n').textContent=i+1;
+      var id=route+'-'+i;
+      var lab=document.createElement('label'); lab.className='check';
+      var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!done[id];
+      lab.appendChild(cb); lab.appendChild(document.createTextNode('¡Hecho!'));
+      node.appendChild(lab);
+      if(cb.checked) node.classList.add('done');
+      cb.addEventListener('change',function(){
+        done[id]=cb.checked; save(); node.classList.toggle('done',cb.checked); progress(route);
+        if(cb.checked){var nx=node.nextElementSibling||document.getElementById('final'); nx.scrollIntoView({block:'start'});}
+      });
+      box.appendChild(node);
+    });
+  });
+
+  function progress(route){
+    var sec=document.getElementById(route), bar=sec&&sec.querySelector('.bar i'); if(!bar) return;
+    var all=sec.querySelectorAll('.step .check input'), n=0;
+    all.forEach(function(c){if(c.checked)n++});
+    bar.style.width=(all.length?100*n/all.length:0)+'%';
+  }
+
+  function show(route,scroll){
+    var ok=['iphone','android','uno','ipad'].indexOf(route)>=0;
+    document.querySelectorAll('.route').forEach(function(s){s.classList.toggle('on',ok&&(s.id===route||(s.id==='final'&&route!=='ipad')))});
+    document.querySelectorAll('.case').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.go===route))});
+    if(!ok) return;
+    progress(route);
+    if(scroll) document.getElementById(route).scrollIntoView({block:'start'});
+  }
+
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(){var r=b.dataset.go; history.replaceState(null,'','#'+r); show(r,true);});
+  });
+  show(location.hash.slice(1),!!location.hash);
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1),true)});
+})();
+</script>
+</body>
+</html>
