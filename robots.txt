@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /app/
+Disallow: /fundadoras/
+Disallow: /redes/
+
+Sitemap: https://tokiistime.com/sitemap.xml

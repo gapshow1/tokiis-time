@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>Tokiis Time · Menos pantalla, más infancia. Y mucho inglés.</title>
 <meta name="description" content="Tokiis Time equilibra el tiempo de pantalla de tus hijos con misiones en el mundo real, los ayuda a desarrollarse y les enseña inglés 15 minutos por día.">
 <link rel="icon" href="assets/img/tokiis-icono.svg" type="image/svg+xml">
@@ -610,16 +609,18 @@
     <div class="alogo-wrap" style="--s:72px;--c:#FFF8EC;--t:#FFC93C"><span class="alogo"><span>tok</span><svg class="a-ii" viewBox="0 0 60 100" aria-hidden="true"><rect x="5" y="40" width="20" height="58" rx="10" fill="#FF6B5B"/><rect x="35" y="40" width="20" height="58" rx="10" fill="#FF6B5B"/><circle cx="15" cy="20" r="11" fill="#FFC93C"/><circle cx="45" cy="20" r="11" fill="#FFC93C"/></svg><span>s</span></span><span class="a-time">time</span></div>
     <span class="soon" style="margin:22px auto 0">🚀 Próximamente</span>
     <h2 style="margin-top:14px">Anótate y te avisamos</h2>
-    <p class="lead">Tokiis Time está casi lista. Déjanos tu correo y te avisamos apenas salga, con tu prueba gratis de 7 días.</p>
+    <p class="lead">Tokiis Time está casi lista. Déjanos tu correo (y si quieres, tu WhatsApp) y te avisamos apenas salga, con tu prueba gratis de 7 días.</p>
     <form id="waitForm" autocomplete="on">
       <input type="email" name="email" placeholder="Tu correo electrónico" required aria-label="Tu correo electrónico">
+      <input type="tel" name="whatsapp" placeholder="Tu WhatsApp (opcional)" aria-label="Tu WhatsApp (opcional)" autocomplete="tel" inputmode="tel" maxlength="30">
       <select name="edades" aria-label="Edad de tus hijos"><option value="">Edad de tus hijos</option><option>2 a 4 años</option><option>5 a 7 años</option><option>8 a 10 años</option><option>11 a 14 años</option><option>Varias edades</option></select>
+      <select name="android" aria-label="¿Tu hijo usa un celular o tablet Android?"><option value="">¿Tu hijo usa Android?</option><option>Sí</option><option>No</option><option>No sé</option></select>
       <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" class="trampa">
       <button class="btn btn-main" type="submit">🔔 Avísenme</button>
     </form>
     <div class="ok" id="waitOk">¡Listo! Te avisaremos apenas esté disponible. 🎉</div>
     <div class="err" id="waitErr" role="alert"></div>
-    <small>Solo usaremos tu correo para avisarte del lanzamiento. <a href="/privacidad/" style="color:#C9D3E6">Privacidad</a></small>
+    <small>Solo usaremos tu correo y tu WhatsApp para avisarte del lanzamiento o invitarte a probarla antes. <a href="/privacidad/" style="color:#C9D3E6">Privacidad</a></small>
     <div class="sound">
       <button class="btn btn-sec" id="playLogo" type="button">🔊 Escucha el sonido de Tokiis Time</button>
       <audio controls preload="none" src="assets/media/cancion-tokiis-time.mp3" aria-label="Canción Tokiis Time"></audio>
@@ -675,13 +676,13 @@
     try {
       const r = await fetch('https://tokiis-avisos.tokiistime.workers.dev/anotarse', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: f.email.value, edades: f.edades.value, web: f.web.value }),
+        body: JSON.stringify({ email: f.email.value, whatsapp: f.whatsapp.value, edades: f.edades.value, android: f.android.value, web: f.web.value }),
       });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).msg || 'error');
       f.style.display = 'none';
       document.getElementById('waitOk').style.display = 'block';
     } catch (e) {
-      err.textContent = /correo/.test(e.message) ? 'Revisa tu correo, parece que tiene un error.' : 'No pudimos anotarte. Prueba de nuevo en un ratito.';
+      err.textContent = /correo/.test(e.message) ? 'Revisa tu correo, parece que tiene un error.' : /whatsapp/.test(e.message) ? 'Revisa tu WhatsApp: escribe solo el número, con el código de área.' : 'No pudimos anotarte. Prueba de nuevo en un ratito.';
       err.style.display = 'block'; btn.disabled = false; btn.textContent = '🔔 Avísenme';
     }
   });
